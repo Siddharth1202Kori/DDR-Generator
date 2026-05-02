@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+{# ═══════════════════════════════════════════════════════════
+   COVER PAGE
+═══════════════════════════════════════════════════════════ #}
+<div class="cover-page">
+  <div class="cover-dark-bg"></div>
+  <div class="cover-body">
+    <div class="cover-title-area">
+      <h1 class="cover-main-title">Detailed Diagnosis Report</h1>
+      <div class="cover-title-underline"></div>
+    </div>
+    <div class="cover-info-row">
+      <div class="cover-info-left">
+        <p class="cover-date-line">{{ ddr.report_date or "" }}</p>
+        <p class="cover-reportid-line">Report ID &nbsp;-&nbsp; {{ ddr.report_id or "" }}</p>
+        <div class="cover-person-grid">
+          <div>
+            <p class="cover-label-text">Inspected &amp; Prepared By:</p>
+            <p class="cover-value-text">{{ ddr.inspector or "" }}</p>
+          </div>
+          <div>
+            <p class="cover-label-text">Prepared For:</p>
+            <p class="cover-value-text">{{ ddr.client_address or "" }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="cover-logo-area">
+        <div class="cover-house-icon">&#8962;</div>
+        <div class="cover-brand-name">UrbanRoof</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-bottom-yellow"></div>
+</div>
+
+{# ═══════════════════════════════════════════════════════════
+   WELCOME + ABOUT US
+═══════════════════════════════════════════════════════════ #}
+<div class="welcome-page page-break">
+  <div class="welcome-dark-bg"></div>
+  <div class="welcome-content">
+    <div class="welcome-left">
+      <h2 class="welcome-heading">Welcome</h2>
+      <p class="welcome-text">Thank you for choosing UrbanRoof to help you navigate health of your chosen
+      property. We've put together for you an inspection data and its analysis; and also recommended required
+      solutions. Please read this report very carefully as it will provide you with transparency of your
+      property's health.</p>
+    </div>
+  </div>
+  <div class="about-us-panel">
+    <div class="about-logo-block">
+      <div class="about-house-icon">&#8962;</div>
+      <div class="about-brand">UrbanRoof</div>
+    </div>
+    <div class="about-text-block">
+      <h2 class="about-heading">About Us</h2>
+      <p>The Idea, UrbanRoof was born in 2016 when founder, Abhishek noticed that there were no easy, transparent,
+      and straightforward process for the diagnosis &amp; treatment of the building &amp; constructions. Since its
+      incorporation, the company has become the leading provider in Pune &amp; Mumbai for waterproofing, repair &amp;
+      rehabilitation of building &amp; constructions.</p>
+      <p>Being one of the leaders of the building repair and rehabilitation industry, at UrbanRoof we believe
+      that there is a better way to handle repair, rehabilitation, and restoration of your precious property.</p>
+      <p>Our team of SMEs (subject matter experts) educates you about the actual situation and all optimum solutions.
+      We do detail inspection, and generate detailed diagnosis report, and consult you with the itemized list of all
+      probable solutions for better understanding and transparency.</p>
+      <p><strong>e-Mail: info@urbanroof.in</strong><br><strong>Phone: +91-8925-805-805</strong></p>
+    </div>
+  </div>
+  <div class="welcome-footer-bar">
+    Office No. 03, Akshay house, Anand Nagar, Sinhgad Road, Pune- 411051
+  </div>
+</div>
+
+{# ─── MACROS ────────────────────────────────────────────── #}
+{% macro page_header() %}
+<div class="rpt-header">
+  <div class="rpt-header-logo">
+    <div class="rpt-house-icon">&#8962;</div>
+    <div class="rpt-brand-text">UrbanRoof</div>
+  </div>
+  <div class="rpt-header-bar">
+    <div class="rpt-header-title">
+      IR-{{ ddr.report_id or "" }},&nbsp; Detailed Diagnosis Report of<br>
+      {{ ddr.client_address or "Property Address" }}
+    </div>
+    <div class="rpt-header-stripe"></div>
+  </div>
+</div>
+<div class="green-line-top"></div>
+{% endmacro %}
+
+{% macro page_footer() %}
+<div class="green-line-bottom"></div>
+<div class="rpt-footer">
+  <span class="footer-url">www.urbanroof.in</span>
+  <span class="footer-brand">UrbanRoof Private Limited</span>
+</div>
+{% endmacro %}
+
+{# ═══════════════════════════════════════════════════════════
+   DISCLAIMER
+═══════════════════════════════════════════════════════════ #}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h2 class="disclaimer-title">Data and Information Disclaimer</h2>
+  <div class="disclaimer-hr"></div>
+  <div class="disclaimer-body">
+    {% for para in ddr.disclaimer.split('\n\n') %}
+    <p><em>{{ para }}</em></p>
+    {% endfor %}
+  </div>
+  {{ page_footer() }}
+</div>
+
+{# ═══════════════════════════════════════════════════════════
+   TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════ #}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h2 class="toc-heading">Table of Content</h2>
+  <table class="toc-table">
+    <tr><td class="toc-sec">SECTION 1</td><td class="toc-title">INTRODUCTION</td></tr>
+    <tr><td></td><td class="toc-sub">1.1 Background</td></tr>
+    <tr><td></td><td class="toc-sub">1.2 Objective of the Health Assessment</td></tr>
+    <tr><td></td><td class="toc-sub">1.3 Scope of Work</td></tr>
+    <tr><td></td><td class="toc-sub">1.4 Tools Used During Visual Inspection</td></tr>
+    <tr><td class="toc-sec">SECTION 2</td><td class="toc-title">GENERAL INFORMATION</td></tr>
+    <tr><td></td><td class="toc-sub">2.1 Client &amp; Inspection Details</td></tr>
+    <tr><td></td><td class="toc-sub">2.2 Description of Site</td></tr>
+    <tr><td class="toc-sec">SECTION 3</td><td class="toc-title">VISUAL OBSERVATION AND READINGS</td></tr>
+    <tr><td></td><td class="toc-sub">3.1 Sources of Leakage Exact Position</td></tr>
+    {% for area_sec in ddr.section_3.area_sections %}
+    <tr><td></td><td class="toc-sub">Inputs for {{ area_sec.area_name }}</td></tr>
+    {% endfor %}
+    <tr><td class="toc-sec">SECTION 4</td><td class="toc-title">ANALYSIS &amp; SUGGESTIONS</td></tr>
+    <tr><td></td><td class="toc-sub">4.1 Actions Required &amp; Suggested Therapies</td></tr>
+    <tr><td></td><td class="toc-sub">4.2 Further Possibilities Due to Delayed Action</td></tr>
+    <tr><td></td><td class="toc-sub">4.3 Summary Table</td></tr>
+    <tr><td></td><td class="toc-sub">4.4 Thermal References for Negative Side Inputs</td></tr>
+    <tr><td></td><td class="toc-sub">4.5 Visual References for Positive Side Inputs</td></tr>
+    <tr><td class="toc-sec">SECTION 5</td><td class="toc-title">LIMITATION AND PRECAUTION NOTE</td></tr>
+    <tr><td></td><td class="toc-sub">Legal Disclaimer</td></tr>
+  </table>
+  {{ page_footer() }}
+</div>
+
+{# ═══════════════════════════════════════════════════════════
+   SECTION 1: INTRODUCTION
+═══════════════════════════════════════════════════════════ #}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h1 class="sec-main-title">SECTION 1&nbsp;&nbsp;&nbsp;INTRODUCTION</h1>
+  <div class="sec-divider"></div>
+
+  <h3 class="sec-sub-title">1.1 BACKGROUND:</h3>
+  <p class="body-para">{{ ddr.section_1.background or "" }}</p>
+
+  <h3 class="sec-sub-title">1.2 OBJECTIVE OF THE HEALTH ASSESSMENT</h3>
+  <ul class="objective-list">
+    {% for obj in ddr.section_1.objective or [] %}
+    <li>{{ obj }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3 class="sec-sub-title">1.3 SCOPE OF WORK:</h3>
+  <p class="body-para">{{ ddr.section_1.scope or "" }}</p>
+  {{ page_footer() }}
+</div>
+
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h3 class="sec-sub-title">1.4 TOOLS USED DURING VISUAL INSPECTION</h3>
+  <div class="tools-grid">
+    <div class="tool-card"><div class="tool-icon-text">&#128296;</div><p class="tool-label">Tapping with Hammer</p></div>
+    <div class="tool-card"><div class="tool-icon-text">&#128207;</div><p class="tool-label">Measuring crack width by gauge</p></div>
+    <div class="tool-card"><div class="tool-icon-text">&#128167;</div><p class="tool-label">Checking the moisture</p></div>
+    <div class="tool-card"><div class="tool-icon-text">&#127777;</div><p class="tool-label">IR Thermographic Camera</p></div>
+  </div>
+  {{ page_footer() }}
+</div>
+
+{# ═══════════════════════════════════════════════════════════
+   SECTION 2: GENERAL INFORMATION
+═══════════════════════════════════════════════════════════ #}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h1 class="sec-main-title">SECTION 2&nbsp;&nbsp;&nbsp;GENERAL INFORMATION</h1>
+  <div class="sec-divider"></div>
+
+  <h3 class="sec-sub-title">2.1 CLIENT &amp; INSPECTION DETAILS</h3>
+  <table class="info-table">
+    <tr class="info-table-header">
+      <td><strong>Particular</strong></td>
+      <td><strong>Description</strong></td>
+    </tr>
+    {% for row in ddr.section_2.client_rows or [] %}
+    <tr>
+      <td class="info-label-cell"><strong>{{ row.label }}:</strong></td>
+      <td>{{ row.value }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {{ page_footer() }}
+</div>
+
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h3 class="sec-sub-title">2.2 DESCRIPTION OF SITE</h3>
+  <table class="info-table">
+    <tr class="info-table-header">
+      <td><strong>PARTICULAR</strong></td>
+      <td><strong>DESCRIPTION</strong></td>
+    </tr>
+    {% for row in ddr.section_2.site_rows or [] %}
+    <tr>
+      <td class="info-label-cell"><strong>{{ row.label }}:</strong></td>
+      <td>{{ row.value }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {{ page_footer() }}
+</div>
+
+{# ═══════════════════════════════════════════════════════════
+   SECTION 3: VISUAL OBSERVATION
+═══════════════════════════════════════════════════════════ #}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h1 class="sec-main-title">SECTION 3&nbsp;&nbsp;&nbsp;VISUAL OBSERVATION AND READINGS</h1>
+  <div class="sec-divider"></div>
+
+  <h3 class="sec-sub-title">3.1 SOURCES OF LEAKAGE EXACT POSITION OR UNIT NO:</h3>
+  <h4 class="sec-sub-sub-title">3.1.1&nbsp;&nbsp;&nbsp;SUMMARY</h4>
+
+  {% for atype, summary_text in (ddr.section_3.leakage_summaries or {}).items() %}
+  <p class="body-para"><strong>{{ atype.upper() }}:</strong></p>
+  <p class="body-para">{{ summary_text }}</p>
+  {% endfor %}
+  {{ page_footer() }}
+</div>
+
+{% set ns = namespace(sec_num=2) %}
+{% for area_sec in ddr.section_3.area_sections or [] %}
+
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h3 class="sec-sub-title">3.{{ ns.sec_num }} NEGATIVE SIDE INPUTS FOR {{ area_sec.area_type_label }}</h3>
+  {% for inp in area_sec.negative_inputs or [] %}
+  <div class="input-block">
+    <p class="input-label"><strong>{{ inp.number }}&nbsp;&nbsp;{{ inp.label }}:</strong></p>
+    {% for opt in inp.options %}
+    <p class="checkbox-item">
+      {% if opt.checked %}<span class="cb-checked">&#9746;</span>{% else %}<span class="cb-empty">&#9744;</span>{% endif %}
+      &nbsp;{{ opt.text }}
+    </p>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  {{ page_footer() }}
+</div>
+
+{% set ns.sec_num = ns.sec_num + 1 %}
+
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h3 class="sec-sub-title">3.{{ ns.sec_num }} POSITIVE SIDE INPUTS FOR {{ area_sec.area_type_label }}</h3>
+  {% for inp in area_sec.positive_inputs or [] %}
+  <div class="input-block">
+    <p class="input-label"><strong>{{ inp.number }}&nbsp;&nbsp;{{ inp.label }}:</strong></p>
+    {% for opt in inp.options %}
+    <p class="checkbox-item">
+      {% if opt.checked %}<span class="cb-checked">&#9746;</span>{% else %}<span class="cb-empty">&#9744;</span>{% endif %}
+      &nbsp;{{ opt.text }}
+    </p>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  {{ page_footer() }}
+</div>
+
+{% set ns.sec_num = ns.sec_num + 1 %}
+{% endfor %}
+
+{# ═══════════════════════════════════════════════════════════
+   SECTION 4: ANALYSIS & SUGGESTIONS
+═══════════════════════════════════════════════════════════ #}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h1 class="sec-main-title">SECTION 4&nbsp;&nbsp;&nbsp;ANALYSIS &amp; SUGGESTIONS</h1>
+  <div class="sec-divider"></div>
+
+  <h3 class="sec-sub-title">4.1 ACTIONS REQUIRED &amp; SUGGESTED THERAPIES</h3>
+  {% for therapy in ddr.section_4.therapies or [] %}
+  <h4 class="therapy-sub-title">{{ loop.index }}.&nbsp;{{ therapy.title }}</h4>
+  <p class="body-para">{{ therapy.text }}</p>
+  {% endfor %}
+  {{ page_footer() }}
+</div>
+
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h3 class="sec-sub-title">4.2 FURTHER POSSIBILITIES DUE TO DELAYED ACTION</h3>
+  <p class="body-para">{{ ddr.section_4.further_possibilities or "" }}</p>
+
+  <h3 class="sec-sub-title">4.3 SUMMARY TABLE</h3>
+  {% if ddr.section_4.summary_table %}
+  <table class="summary-table">
+    <tr>
+      <td class="sum-neg-hdr" colspan="2"><strong>Impacted area (-ve side)</strong></td>
+      <td class="sum-pos-hdr" colspan="2"><strong>Exposed area (+ve side)</strong></td>
+    </tr>
+    <tr class="sum-col-hdr">
+      <td><strong>Point No</strong></td>
+      <td></td>
+      <td><strong>Point No</strong></td>
+      <td></td>
+    </tr>
+    {% for row in ddr.section_4.summary_table %}
+    <tr class="sum-row">
+      <td class="sum-neg-pt">{{ row.neg_point }}</td>
+      <td class="sum-neg-desc">{{ row.neg_desc }}</td>
+      <td class="sum-pos-pt">{{ row.pos_point }}</td>
+      <td class="sum-pos-desc">{{ row.pos_desc }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="body-para">No summary data available.</p>
+  {% endif %}
+  {{ page_footer() }}
+</div>
+
+{# ═══════════════════════════════════════════════════════════
+   SECTION 4.4: THERMAL REFERENCES
+═══════════════════════════════════════════════════════════ #}
+{% if ddr.section_4.thermal_refs %}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h3 class="sec-sub-title">4.4 THERMAL REFERENCES FOR NEGATIVE SIDE INPUTS</h3>
+  {{ page_footer() }}
+</div>
+
+{% for ref in ddr.section_4.thermal_refs %}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h4 class="sec-sub-sub-title">{{ ref.sub_section }}&nbsp;&nbsp;{{ ref.area_title }}</h4>
+  <p class="img-caption-header">{{ ref.caption }}</p>
+  {% for img_pair in ref.images or [] %}
+  <div class="thermal-pair-box">
+    <div class="thermal-img-cell">
+      {% if img_pair.visual_path %}
+      <img src="file://{{ img_pair.visual_path }}" class="thermal-img" alt="Visual">
+      {% else %}
+      <div class="img-missing">Visual Image Not Available</div>
+      {% endif %}
+      <p class="img-subcaption">VISUAL</p>
+    </div>
+    <div class="thermal-img-cell">
+      {% if img_pair.ir_path %}
+      <img src="file://{{ img_pair.ir_path }}" class="thermal-img" alt="IR Thermal">
+      {% else %}
+      <div class="img-missing">IR Image Not Available</div>
+      {% endif %}
+      <p class="img-subcaption">IR THERMAL</p>
+    </div>
+  </div>
+  <p class="thermal-description-text">{{ img_pair.description }}</p>
+  {% endfor %}
+  {{ page_footer() }}
+</div>
+{% endfor %}
+{% endif %}
+
+{# ═══════════════════════════════════════════════════════════
+   SECTION 4.5: VISUAL REFERENCES
+═══════════════════════════════════════════════════════════ #}
+{% if ddr.section_4.visual_refs %}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h3 class="sec-sub-title">4.5 VISUAL REFERENCES FOR POSITIVE SIDE INPUTS</h3>
+  {{ page_footer() }}
+</div>
+
+{% for ref in ddr.section_4.visual_refs %}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h4 class="sec-sub-sub-title">{{ ref.sub_section }}&nbsp;&nbsp;{{ ref.area_title }}</h4>
+  {% if ref.description %}
+  <p class="body-para">{{ ref.description }}</p>
+  {% endif %}
+  <p class="img-caption-header">{{ ref.caption }}</p>
+  <div class="visual-photos-box">
+    {% for img_path in ref.image_paths or [] %}
+    <div class="visual-img-cell">
+      <img src="file://{{ img_path }}" class="visual-img" alt="{{ ref.area_title }}">
+    </div>
+    {% endfor %}
+  </div>
+  {{ page_footer() }}
+</div>
+{% endfor %}
+{% endif %}
+
+{# ═══════════════════════════════════════════════════════════
+   SECTION 5: LIMITATION AND PRECAUTION NOTE
+═══════════════════════════════════════════════════════════ #}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h1 class="sec-main-title">SECTION 5&nbsp;&nbsp;&nbsp;LIMITATION AND PRECAUTION NOTE</h1>
+  <div class="sec-divider"></div>
+  <div class="body-justified">
+    {% for para in (ddr.section_5.limitations or "").split('\n') %}
+    {% if para.strip() %}<p>{{ para }}</p>{% endif %}
+    {% endfor %}
+  </div>
+  {{ page_footer() }}
+</div>
+
+{# ═══════════════════════════════════════════════════════════
+   LEGAL DISCLAIMER
+═══════════════════════════════════════════════════════════ #}
+<div class="content-page page-break">
+  {{ page_header() }}
+  <h2 class="disclaimer-title">Legal Disclaimer</h2>
+  <div class="disclaimer-hr"></div>
+  <div class="disclaimer-body">
+    {% for para in (ddr.legal_disclaimer or "").split('\n') %}
+    {% if para.strip() %}<p><em>{{ para }}</em></p>{% endif %}
+    {% endfor %}
+  </div>
+  {{ page_footer() }}
+</div>
+
+</body>
+</html>
